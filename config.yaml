@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────────────────────
+# BERT Sentiment Classifier — Hyperparameter Configuration
+# ─────────────────────────────────────────────────────────────
+
+model:
+  name: bert-base-uncased
+  # ModelScope model ID (mirrors google-bert/bert-base-uncased on HuggingFace)
+  modelscope_id: google-bert/bert-base-uncased
+  max_length: 256        # max token length; IMDB reviews rarely exceed this
+  dropout: 0.1
+  num_labels: 2          # 0 = negative, 1 = positive
+
+training:
+  batch_size: 64
+  learning_rate: 1.0e-3  # higher LR is appropriate since BERT is frozen
+  weight_decay: 1.0e-4
+  epochs: 10
+  val_split: 0.1         # fraction of training set held out for validation
+  early_stopping_patience: 3
+  grad_clip: 1.0
+
+data:
+  # HuggingFace IMDB dataset
+  dataset_id: stanfordnlp/imdb
+  cache_dir: ./data
+
+paths:
+  checkpoint_dir: ./checkpoints
+  log_dir: ./runs
+  best_model: ./checkpoints/best_model.pt
+
+# Device selection: auto | mps | cuda | cpu
+# "auto" picks mps on Apple Silicon, cuda if available, else cpu
+device: auto
+
+seed: 42

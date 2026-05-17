@@ -1,0 +1,15 @@
+# Core ML
+torch>=2.5.0
+transformers>=4.48.0
+modelscope>=1.22.0
+
+# Data
+datasets>=2.14.0        # used internally by modelscope MsDataset for some loaders
+
+# Config
+pyyaml>=6.0
+
+# Logging / Visualization
+tensorboard>=2.18.0
+matplotlib>=3.7.0
+scikit-learn>=1.3.0     # confusion matrix, classification report
